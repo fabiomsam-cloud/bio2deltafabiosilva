@@ -31,6 +31,19 @@ Os nomes são diferentes de `view` e `click` de propósito: o painel e o funil d
 Fora do endereço oficial (por exemplo `http://127.0.0.1`), ou com `?sim=1` no endereço, nenhum evento é enviado:
 ele fica só em `window.BIO2_SIM` e no console do navegador.
 
+## Ícones dos botões
+
+Cada botão tem um ícone à esquerda, guardado em `assets/` (WebP sem perda, fundo transparente, até 138×168 px):
+
+| Botão | Arquivo | O que é |
+|---|---|---|
+| PC-AM | `ico-pcam.webp` | brasão da Polícia Civil do Amazonas |
+| PRF | `ico-prf.webp` | brasão da Polícia Rodoviária Federal |
+| Dominei | `ico-dominei.webp` | o símbolo (anel com os dois arcos) tirado do logotipo |
+| Play Passei | `ico-playpassei.webp` | o triângulo do logotipo, na cor para fundo escuro |
+
+São recortes e reduções dos arquivos da casa, sem mudar desenho nem cor. O ícone é enfeite (`alt` vazio): se a imagem falhar, ela some e o botão continua igual.
+
 ## Trocar um botão
 
 Tudo está no `index.html`: selo, título, linha e endereço de cada botão. Mantenha a origem no endereço e o código em `data-botao`.

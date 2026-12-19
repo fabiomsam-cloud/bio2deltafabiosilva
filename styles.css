@@ -1,11 +1,14 @@
 /* bio2deltafabiosilva — mesma identidade da bio atual (biodeltafabiosilva): preto + latão (dourado sóbrio).
    Cópia só das partes usadas aqui (fundo, topo com a foto, rodapé) + o cartão dos 4 botões. Sem chat, sem formulário.
-   v2 (18/12): letras maiores para ler no celular. Os tamanhos crescem com a largura da tela (clamp), de 320 a 440 px. */
+   v2 (18/12): letras maiores para ler no celular. Os tamanhos crescem com a largura da tela (clamp), de 320 a 440 px.
+   v3 (18/12): um ícone à esquerda de cada botão (brasão da PC-AM, brasão da PRF, símbolo do Dominei, símbolo do Play Passei).
+               As letras não mudaram. A seta dourada ficou menor e foi para o canto de cima, para o texto não perder largura. */
 :root{
   --bg:#0b0b0d; --bg2:#121316; --card:#16171b; --card2:#1c1d22;
   --ink:#f2eee6; --ink2:#b9b3a6; --ink3:#7d786d; --desc:#dcd6ca; --rodape:#a8a295;
   --brass:#c9a227; --brass2:#e2c15a; --brass-soft:rgba(201,162,39,.14); --line:rgba(201,162,39,.22); --line2:rgba(255,255,255,.07);
   --display:'Barlow Condensed',Impact,'Arial Narrow',sans-serif; --titulo:'Barlow Semi Condensed','Barlow','Helvetica Neue',Arial,sans-serif; --body:'Barlow','Helvetica Neue',Arial,sans-serif;
+  --ico:clamp(36px,10.5vw,46px);
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{-webkit-text-size-adjust:100%}
@@ -33,15 +36,18 @@ h1{font-family:var(--display);font-weight:700;font-size:clamp(34px,9vw,40px);lin
 
 /* ---------- os 4 botões: o cartão inteiro é o botão ---------- */
 .botoes{display:grid;gap:8px;margin-top:10px}
-.botao{display:grid;grid-template-columns:1fr 36px;gap:10px;align-items:center;text-align:left;text-decoration:none;color:var(--ink);
-  background:linear-gradient(120deg,#1a1710,#111114 55%,#15161b);border:1px solid var(--line);border-radius:16px;padding:10px 12px 11px 15px;
+.botao{display:grid;grid-template-columns:var(--ico) 1fr;gap:clamp(9px,2.6vw,12px);align-items:center;text-align:left;text-decoration:none;color:var(--ink);
+  background:linear-gradient(120deg,#1a1710,#111114 55%,#15161b);border:1px solid var(--line);border-radius:16px;padding:10px 12px 11px 12px;
   cursor:pointer;position:relative;overflow:hidden;box-shadow:0 12px 30px rgba(0,0,0,.45);transition:transform .2s,border-color .2s}
 .botao:hover,.botao:active{transform:translateY(-2px);border-color:rgba(201,162,39,.45)}
+/* ícone: a caixa tem tamanho fixo (não depende de a imagem carregar), então a tela não pula */
+.botao .ico{width:var(--ico);height:calc(var(--ico)*1.22);object-fit:contain;display:block}
+.botao .ico[src*="ico-dominei"]{transform:scale(.88)} /* o anel branco pesa mais que os brasões: um pouco menor para os quatro ficarem iguais */
 .botao .txt{min-width:0}
-.botao .selo{font-size:clamp(11.5px,3vw,13px);letter-spacing:.16em;color:var(--brass2);font-weight:700;text-transform:uppercase}
+.botao .selo{padding-right:28px;font-size:clamp(11.5px,3vw,13px);letter-spacing:.16em;color:var(--brass2);font-weight:700;text-transform:uppercase}
 .botao h2{font-family:var(--titulo);font-weight:700;font-size:clamp(18.5px,5.1vw,22.5px);line-height:1.17;letter-spacing:0;margin-top:4px;text-wrap:balance}
 .botao p{color:var(--desc);font-size:clamp(14.5px,3.75vw,16px);font-weight:500;line-height:1.36;margin-top:5px}
-.botao .go{width:36px;height:36px;border-radius:50%;background:var(--brass);color:#141208;display:grid;place-items:center;font-weight:700;font-size:17px}
+.botao .go{position:absolute;top:6px;right:10px;width:22px;height:22px;border-radius:50%;background:var(--brass);color:#141208;display:grid;place-items:center;font-weight:700;font-size:13px;line-height:1}
 
 footer{margin-top:24px;text-align:center;color:var(--rodape);font-size:clamp(12.5px,3.2vw,14px);letter-spacing:.16em;text-transform:uppercase;font-weight:600}
 footer b{font-family:var(--display);color:var(--desc);letter-spacing:.16em;font-size:clamp(17px,4.6vw,20px)}
